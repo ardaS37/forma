@@ -355,3 +355,18 @@ Aynı menüyü açan ikinci renk paleti düğmesi kaldırıldı. Kalem türleri 
 - Defter yazımı yeni kurulumda soru/çözüm/formüllerde ve hesap makinesinde açık gelir. Önceden kapatılan tercih korunur.
 - Veriler cihazın yerel depolamasında tutulur. APK, önceki geliştirme sürümleriyle aynı anahtarla imzalanmıştır. Fiziksel Samsung/S Pen testi henüz yapılmadı.
 
+<!-- project-screenshot-gallery:start -->
+## Ekran görüntüleri
+
+[Google Play](https://play.google.com/store/apps/details?id=com.sapsoft.forma) ekran görüntüleri.
+
+<p>
+  <a href="docs/screenshots/readme/01-google-play.png"><img src="docs/screenshots/readme/01-google-play.png" alt="Google Play ekran görüntüsü 1" width="225"></a>
+  <a href="docs/screenshots/readme/02-google-play.png"><img src="docs/screenshots/readme/02-google-play.png" alt="Google Play ekran görüntüsü 2" width="225"></a>
+</p>
+
+<p>
+  <a href="docs/screenshots/readme/03-google-play.png"><img src="docs/screenshots/readme/03-google-play.png" alt="Google Play ekran görüntüsü 3" width="225"></a>
+  <a href="docs/screenshots/readme/04-google-play.png"><img src="docs/screenshots/readme/04-google-play.png" alt="Google Play ekran görüntüsü 4" width="225"></a>
+</p>
+<!-- project-screenshot-gallery:end -->
