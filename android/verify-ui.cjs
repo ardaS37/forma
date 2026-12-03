@@ -60,7 +60,26 @@ const server = http.createServer((req,res) => {
     assert.equal(await page.locator('[data-science-program][aria-pressed="true"]').getAttribute('data-science-program'),'inorganic-chemistry');
     await page.locator('[data-subject="Matematik"]').click();
     assert(!(await page.locator('#start').isDisabled()));
-    assert.equal(await page.locator('[data-university-program]').count(),8);
+    assert.equal(await page.locator('[data-university-program]').count(),12);
+    for (const program of ['limits','derivatives','integrals','trigonometry']) {
+      await page.locator(`[data-university-program="${program}"]`).click();
+      await page.locator('#practice-topics-home').click();
+      await page.locator('#practice-topics-none').click();
+      assert(await page.locator('#practice-topics-apply').isDisabled());
+      const topic = await page.evaluate(program => PracticeBanks[program].templates.find(template => template.required.length === 1).required[0], program);
+      await page.locator(`#practice-topic-list input[value="${topic}"]`).check();
+      await page.locator('#practice-topics-apply').click();
+      await page.locator('#start').click();
+      assert.deepEqual(await page.evaluate(() => [activeQuestion.program, activeQuestion.requiredTopics]), [program,[topic]]);
+      await page.locator('#solution-toggle').click();
+      assert(await page.locator('#solution .solution-steps li').count() > 0);
+      assert(await page.locator('#formula-content .formula-card').count() > 0);
+      await page.locator('#practice-topics-tool').click();
+      assert(await page.locator(`#practice-topic-list input[value="${topic}"]`).isChecked());
+      await page.locator('#practice-topics-cancel').click();
+      await page.locator('#workspace-back').click();
+    }
+    await page.locator('[data-university-program="general-math-1"]').click();
     await page.locator('[data-university-topic="equations-inequalities"]').click();
     await page.locator('[data-university-subtopic="m1-parabola"]').click();
     await page.locator('#start').click();

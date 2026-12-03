@@ -4,10 +4,10 @@ $taskConfig = Get-Content -LiteralPath (Join-Path $taskRoot 'android/app/build.g
 $taskFiles = [ordered]@{}
 $taskSources = @(
     'README.md', '.gitignore', 'build-android.ps1', 'update-source-manifest.ps1',
-    'android/README.md', 'android/PLAY-STORE.md', 'android/.gitignore',
+    'android/README.md', 'android/PLAY-STORE.md',
     'android/build.gradle', 'android/settings.gradle', 'android/gradle.properties',
     'android/gradlew', 'android/gradlew.bat', 'android/app/build.gradle',
-    'android/keystore.properties.example', 'android/verify-math1.cjs', 'android/verify-ui.cjs',
+    'android/verify-expanded-math.cjs', 'android/verify-trigonometry.cjs', 'android/verify-math1.cjs', 'android/verify-ui.cjs',
     'android/verify-physics.cjs', 'android/verify-physics-ui.cjs', 'android/verify-theme.cjs',
     'android/verify-icon-ui.cjs', 'android/verify-icon-device.cjs', 'android/LauncherIconPaletteTest.java',
     'android/verify-simulation-windows.cjs', 'android/verify-stylus.cjs', 'android/StylusButtonStateTest.java',

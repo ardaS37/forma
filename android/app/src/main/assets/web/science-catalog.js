@@ -86,7 +86,7 @@
   ]);
   const KEY='forma-science-selection-v1';
   let selections={};
-  try { const saved=JSON.parse(localStorage.getItem(KEY)||'{}'); if(saved&&typeof saved==='object'&&!Array.isArray(saved))selections=saved; } catch {}
+  try { const saved=JSON.parse((globalThis.formaStorage || localStorage).getItem(KEY)||'{}'); if(saved&&typeof saved==='object'&&!Array.isArray(saved))selections=saved; } catch {}
   function programsFor(subject){return programs.filter(program=>program.subject===subject);}
   function selectionFor(subject){
     const saved=selections[subject]||{},program=programsFor(subject).find(p=>p.id===saved.program)||programsFor(subject)[0];
@@ -101,7 +101,7 @@
     selections[subject]=next;
     const normalized=selectionFor(subject);
     selections[subject]={program:normalized.program.id,topic:normalized.topic.id,subtopic:normalized.subtopic.id};
-    try{localStorage.setItem(KEY,JSON.stringify(selections));}catch{}
+    try{(globalThis.formaStorage || localStorage).setItem(KEY,JSON.stringify(selections));}catch{}
   }
   function render(subject){
     const {program,topic,subtopic}=selectionFor(subject),ready=program.id==='physics-1'&&!!globalThis.Physics1Bank;

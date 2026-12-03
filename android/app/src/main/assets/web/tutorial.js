@@ -53,7 +53,7 @@ function render(){const s=steps[index];if(s.workspace&&$('workspace').hidden){$(
 }
 function start(){if(active)return;previousFocus=document.activeElement;if($('settings-modal').open)$('settings-modal').close();
  if(!$('notes-page').hidden)document.querySelector('.brand').click();steps=makeSteps();index=0;active=true;dialog.showModal();render();}
-function finish(){if(!active)return;active=false;cancelAnimationFrame(frame);try{localStorage.setItem(KEY,'done');}catch{}dialog.close();if(previousFocus?.isConnected&&previousFocus.getClientRects().length)previousFocus.focus({preventScroll:true});}
+function finish(){if(!active)return;active=false;cancelAnimationFrame(frame);try{(globalThis.formaStorage || localStorage).setItem(KEY,'done');}catch{}dialog.close();if(previousFocus?.isConnected&&previousFocus.getClientRects().length)previousFocus.focus({preventScroll:true});}
 next.onclick=()=>{if(index===steps.length-1)finish();else{index++;render();}};prev.onclick=()=>{if(index>0){index--;render();}};skip.onclick=finish;
 dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
 dialog.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const list=[...card.querySelectorAll('button:not(:disabled)')].filter(b=>b.getClientRects().length);const first=list[0],last=list.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
@@ -69,5 +69,5 @@ from.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const r
 from.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=to.getBoundingClientRect();connected=e.clientX>=r.left-12&&e.clientX<=r.right+12&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12;drag=null;from.classList.toggle('connected',connected);to.classList.toggle('connected',connected);dialog.querySelector('.tutorial-cable-status').textContent=connected?copy('Bağlandı. Gerçek modüllerde de aynı hareketi kullan.','Connected. Use the same gesture in real modules.'):copy('Bir daha dene: sağdaki noktanın üzerine bırak.','Try again: release over the right port.');drawPractice();});
 from.addEventListener('pointercancel',()=>{drag=null;drawPractice();});
 $('tutorial-replay').onclick=start;window.FormaTutorial={start};
-let seen=false;try{seen=localStorage.getItem(KEY)==='done';}catch{}if(!seen)setTimeout(start,500);
+let seen=false;try{seen=(globalThis.formaStorage || localStorage).getItem(KEY)==='done';}catch{}if(!seen)setTimeout(start,500);
 })();

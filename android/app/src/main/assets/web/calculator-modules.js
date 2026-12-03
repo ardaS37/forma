@@ -1,7 +1,7 @@
 // Calculator extensions and an input-module connection bus. No user expression is executed as JavaScript.
 let calculatorDisplay='norm',calculatorDigits=4,calculatorNotation='decimal';
-try{const data=JSON.parse(localStorage.getItem('forma-calculator-extended')||'{}');for(const name of Object.keys(calculatorVariables))if(Number.isFinite(data.variables?.[name]))calculatorVariables[name]=data.variables[name];if(['norm','fix','sci'].includes(data.display))calculatorDisplay=data.display;if(Number.isInteger(data.digits)&&data.digits>=0&&data.digits<=9)calculatorDigits=data.digits;if(['decimal','engineering','dms','mixed'].includes(data.notation))calculatorNotation=data.notation;}catch{}
-function saveCalculatorExtended(){try{localStorage.setItem('forma-calculator-extended',JSON.stringify({variables:calculatorVariables,display:calculatorDisplay,digits:calculatorDigits,notation:calculatorNotation}));}catch{}}
+try{const data=JSON.parse((globalThis.formaStorage || localStorage).getItem('forma-calculator-extended')||'{}');for(const name of Object.keys(calculatorVariables))if(Number.isFinite(data.variables?.[name]))calculatorVariables[name]=data.variables[name];if(['norm','fix','sci'].includes(data.display))calculatorDisplay=data.display;if(Number.isInteger(data.digits)&&data.digits>=0&&data.digits<=9)calculatorDigits=data.digits;if(['decimal','engineering','dms','mixed'].includes(data.notation))calculatorNotation=data.notation;}catch{}
+function saveCalculatorExtended(){try{(globalThis.formaStorage || localStorage).setItem('forma-calculator-extended',JSON.stringify({variables:calculatorVariables,display:calculatorDisplay,digits:calculatorDigits,notation:calculatorNotation}));}catch{}}
 const originalFormatCalc=formatCalc;
 formatCalc=function(value){
  if(!Number.isFinite(value))return t('Bu işlem tanımlı değil.');
